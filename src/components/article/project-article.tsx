@@ -17,7 +17,9 @@ const ProjectArticle = ({ project }: { project: Project }) => (
                 title: "Overview",
                 content: (
                     <>
-                        <ProjectPreview hue={project.hue} />
+                        {project.hue !== undefined && (
+                            <ProjectPreview hue={project.hue} />
+                        )}
                         <FactTable
                             facts={entryFacts(project, { period: "Type" })}
                         />

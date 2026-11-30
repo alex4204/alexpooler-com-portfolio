@@ -42,7 +42,10 @@ const projectSchema = z
         inProgress: z.boolean().optional(),
         /** Position in lists, lowest first. */
         order: z.number().int(),
-        /** Placeholder screenshot colour until real images exist. */
+        /**
+         * Placeholder screenshot colour until real images exist. Leave it
+         * out to show no preview at all.
+         */
         hue: z.number().optional(),
     })
     .transform((project) => ({

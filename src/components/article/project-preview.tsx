@@ -1,5 +1,5 @@
 /** Stand-in "screenshot" until real project images exist. */
-const ProjectPreview = ({ hue = 150 }: { hue?: number }) => (
+const ProjectPreview = ({ hue }: { hue: number }) => (
     <div
         aria-hidden
         className="relative my-4 h-56 overflow-hidden rounded-xl border border-foreground/10"
