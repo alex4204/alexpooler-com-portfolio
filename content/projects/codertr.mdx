@@ -1,0 +1,32 @@
+---
+title: CodeRTR
+period: Personal project
+inProgress: true
+order: 4
+summary: A voice-controlled tool for reviewing code, branches and pull requests, powered by real-time speech.
+stack:
+    - Next.js
+    - React
+    - TypeScript
+    - React Aria
+    - Python
+    - FastAPI
+    - PostgreSQL
+    - ElevenLabs
+    - LLM Integration
+    - Prompt Engineering
+hue: 280
+---
+
+## What's being built
+
+- **Voice-controlled review.** Review code, branches and pull requests by talking them through, rather than only reading diffs.
+- **Spoken conversation.** Reviews happen out loud, in real time, like a call, powered by ElevenLabs' real-time speech models through their API.
+- **A Next.js frontend and a Python/FastAPI backend**, with data stored in PostgreSQL.
+
+## Design
+
+- **Server-first frontend.** Next.js Server Components load data and Server Actions start sessions. Only one small client component handles the microphone and the live call, so very little code runs in the browser.
+- **A layered backend.** FastAPI routes stay thin, business logic lives in services, and each external provider sits behind its own integration layer. Services receive their dependencies rather than creating them, which keeps them easy to test and lets a provider change without touching the rest of the code.
+- **One contract, both sides.** Requests and responses are defined as Pydantic models in the backend and validated again with Zod in the frontend, so the two can't silently drift apart.
+- **Secrets stay on the server.** The backend owns every session and every call to ElevenLabs, so API keys never reach the browser, and each session is tied to the browser that started it.

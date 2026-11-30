@@ -35,6 +35,21 @@ const nextConfig: NextConfig = {
     partialPrefetching: true,
     poweredByHeader: false,
     headers: async () => [{ source: "/:path*", headers: SECURITY_HEADERS }],
+    redirects: async () => [
+        // A short link to share. Temporary, so browsers don't cache it and the
+        // file behind it can change. Keep in step with `cv` in profile.yaml.
+        {
+            source: "/cv",
+            destination: "/alexander-pooler-cv.pdf",
+            permanent: false,
+        },
+        // The project was renamed.
+        {
+            source: "/projects/ai-interview-platform",
+            destination: "/projects/codertr",
+            permanent: true,
+        },
+    ],
     turbopack: {
         rules: {
             "*.css": {

@@ -45,6 +45,7 @@
       - SAML/OIDC
       - RBAC
       - Automated Testing
+      - LaunchDarkly
 - name: Also used in projects
   skills:
       - FastAPI

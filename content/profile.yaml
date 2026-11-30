@@ -18,8 +18,8 @@ intro: Full-stack software engineer with 2.5 years of commercial experience
     AWS. I own features end to end, from internal tools to a shared component
     library, and build frontend features on an internal LLM-powered search
     service. Outside work, I build projects in Go and Python, including
-    AI-powered applications such as this site's Ask AI assistant and an
-    in-progress AI interview platform. I use coding agents (Kiro, Claude Code)
+    AI-powered applications such as this site's Ask AI assistant and
+    CodeRTR, an in-progress voice-controlled code review tool. I use coding agents (Kiro, Claude Code)
     daily.
 outsideWork: Outside of work I enjoy padel, tennis and golf, alongside cars, PC
     hardware, hobbyist programming and exploring developments in artificial
