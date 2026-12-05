@@ -9,6 +9,8 @@ import { SearchDialog } from "@/components/command-k/search-dialog";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
+import { Tooltip } from "@/components/ui/tooltip/tooltip";
+import { TooltipTrigger } from "@/components/ui/tooltip/tooltip-trigger";
 import { useAskAi } from "@/hooks/use-ask-ai";
 import type { AskAiLimits } from "@/lib/types/ask-ai";
 import type { SearchItem } from "@/lib/types/navigation";
@@ -82,15 +84,18 @@ const SiteTools = ({
                 <span className="hidden sm:inline">Ask AI</span>
             </Button>
             {cv && (
-                <LinkButton
-                    href={cv}
-                    download
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Download CV (PDF)"
-                >
-                    <DownloadIcon />
-                </LinkButton>
+                <TooltipTrigger>
+                    <LinkButton
+                        href={cv}
+                        download
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Download CV (PDF)"
+                    >
+                        <DownloadIcon aria-hidden="true" />
+                    </LinkButton>
+                    <Tooltip placement="bottom">Download CV</Tooltip>
+                </TooltipTrigger>
             )}
             <ThemeToggle />
 

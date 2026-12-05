@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 
 import { ExperienceDuration } from "@/components/site/experience-duration";
 import { LinkIcon } from "@/components/site/link-icon";
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip/tooltip";
 import { TooltipTrigger } from "@/components/ui/tooltip/tooltip-trigger";
 import { SPRING } from "@/lib/motion";
@@ -22,25 +22,20 @@ type SidebarNavListProps = {
     layoutId?: string;
 };
 
-/**
- * An icon-only link to another site, named by its label. A plain <a> styled
- * as a button, because the tooltip needs a trigger that passes its props on.
- */
+/** An icon-only link to another site, named by its label. */
 const ExternalButton = ({ item }: { item: NavItem }) => (
     <TooltipTrigger>
-        <a
+        <LinkButton
             href={item.href}
             target="_blank"
             rel="noreferrer"
             aria-label={`${item.label} (opens in a new tab)`}
-            className={buttonVariants({
-                variant: "ghost",
-                size: "icon",
-                className: "text-foreground/55 hover:text-foreground",
-            })}
+            variant="ghost"
+            size="icon"
+            className="text-foreground/55 hover:text-foreground"
         >
             <LinkIcon name={item.icon ?? "external"} />
-        </a>
+        </LinkButton>
         <Tooltip placement="bottom">{item.label}</Tooltip>
     </TooltipTrigger>
 );
